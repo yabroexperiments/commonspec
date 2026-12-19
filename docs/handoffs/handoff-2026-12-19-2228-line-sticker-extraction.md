@@ -19,7 +19,7 @@ Next profiles (embroidery etc.) are the parent session's concern.
   node:test cases pass. No `package-lock.json` (install was refused in the creating session).
 - **gogolinesticker**: `main` = `69b0b33` carries the extraction (PR 17 merged, production
   verified: deploy READY, client chunks carry `STICKER_BG_COLOR`, no `sharp` in client,
-  AC's own `sips` + admin ZIP + validation PASS). **PR 19 open, NOT merged (gated):**
+  AC's own `sips` + admin ZIP + validation PASS). **PR 19 MERGED 2026-12-19 (AC: "Merge PR 19") as `6674ba7`, production deployment `dpl_5DMTTPSoQ9pVopzJ5cZhfaNffm1N` READY:**
   legacy DPI 300→`LINE_STICKER_SPEC.density`, `{bg_color_hex}/{bg_color_rgb}` wired,
   `scripts/golden-fetch-real-inputs.mjs` added (raws by default, `--line` for formatted).
   Branch `claude/line-profile-followups` @ `e3f3096` (3 commits: fixes; record correction;
@@ -46,12 +46,12 @@ Next profiles (embroidery etc.) are the parent session's concern.
 - This repo: `docs/decisions/2026-12-19-wrap-extraction-session-learnings.md`.
 
 ## 4. In-Flight Work
-Nothing half-done in code. PR 19 awaits AC's go (customer-exposure gate: the DPI change
-reaches customers only via an admin rebuild of a legacy application; the prompt-variable
-wiring is behaviour-neutral until a template names a token).
+Nothing half-done in code. PR 19 merged and deployed (`6674ba7`); the DPI change reaches
+customers only via an admin rebuild of a legacy application, and the prompt-variable wiring
+is behaviour-neutral until a template names a token.
 
 ## 5. Next Steps (prioritised)
-1. AC: merge or reject PR 19 (`gh pr view 19 --repo yabroexperiments/gogolinesticker`).
+1. (Done — PR 19 merged `6674ba7`, deploy READY.)
 2. (Done by the parent session — real-input golden 58/58, commonspec `a275ac2`.) For the
    NEXT spec change, the repeatable form once PR 19 is in:
    `cd gogolinesticker && SUPABASE_SERVICE_ROLE_KEY=… NEXT_PUBLIC_SUPABASE_URL=… node scripts/golden-fetch-real-inputs.mjs 24 /tmp/gls-real`
