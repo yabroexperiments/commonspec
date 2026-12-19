@@ -84,6 +84,14 @@ errors; `next build` exit 0.
   already-transparent (passthrough branch); 2 non-square. Running the golden on real
   model outputs is a one-command follow-up once a service-role key is available
   (`--inputs <dir>`), and nothing in the comparison depends on input provenance.
+  **→ CLOSED 2026-12-19, same day, by the parent session:** golden re-run on 24 REAL
+  files from gogolinesticker's private `results` bucket (read-only download with the
+  service-role key; 20 raw gpt-image-2 outputs 1024×1024 RGB without alpha, so the
+  chroma-key path ran in full, plus 4 legacy master sheets 1480×370 RGBA) against
+  `b9accc27e22e`: `attempted=58 identical=58 differ=0 inputs=24`, ZIP bytes identical
+  (2973246 B). The package was built for that run with `dist/` from `tsc` and the
+  two runtime deps resolved from gogolinesticker's already-vetted `node_modules`
+  via symlinks (nothing fetched; symlinks removed afterwards).
 - **Legacy master-sheet path end to end.** `sticker-processor.ts` now calls the
   package's `chromaKeyInPlace`; the function body is identical (asserted by the unit
   test's exact ramp value and by the golden run of `ensureTransparentBackground`, which
