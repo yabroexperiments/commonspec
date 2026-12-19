@@ -1,4 +1,4 @@
-# CLAUDE.md — commontarget
+# CLAUDE.md — commonspec
 
 <!-- SESSION:BEGIN (managed by install-vet-protocol.sh — edit the yabro-hq copy, then re-run) -->
 > **🧵 MULTI-SESSION GIT — enforced by `.claude/session-guard.sh` at every session
@@ -80,7 +80,7 @@ yabro-hq `docs/company/decisions/2026-12-19-target-profile-package-for-physical-
   `noUncheckedIndexedAccess` (buffer reads need `!`).
 - Runtime deps: `sharp` + `jszip` only (the same ranges gogolinesticker pins). Anything
   else is an ECVP event — `/vet` first, ask AC.
-- Consumers: `npm install github:yabroexperiments/commontarget#<sha>`; `prepare: tsc`
+- Consumers: `npm install github:yabroexperiments/commonspec#<sha>`; `prepare: tsc`
   builds `dist/` at install. Bump = re-pin the sha in the consumer + commit lockfile.
 - `npm test` (tsc + node --test) and `npm run golden:line` before any push.
 - AGENTS.md is a symlink to this file. Never replace it with a regular file.

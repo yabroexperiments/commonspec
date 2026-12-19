@@ -138,7 +138,7 @@ export const LINE_STICKER_SPEC = {
 // ---------------------------------------------------------------------
 // Compatibility constants — the names gogolinesticker's `config.ts`
 // exported before the extraction, so the app can `export { … } from
-// "commontarget"` and every import site compiles unchanged.
+// "commonspec"` and every import site compiles unchanged.
 // ---------------------------------------------------------------------
 export const STICKER_OUTPUT = LINE_STICKER_SPEC.sticker;
 export const STICKER_BG_COLOR = LINE_STICKER_SPEC.bgColor;

@@ -1,11 +1,16 @@
 # Decision record — LINE sticker profile extracted from gogolinesticker, byte-identical
 
 **Date:** 2026-12-19 (Taipei)
-**Status:** DONE locally · package repo not yet on GitHub (name awaiting AC) ·
-gogolinesticker PR not yet merged (customer-exposure gate)
+**Status:** DONE · package named **commonspec** by AC (2026-12-19; "commontarget" was the
+provisional folder name, "commonprofile" a relayed slip corrected the same day) ·
+gogolinesticker PR open, NOT merged (customer-exposure gate)
 **Parent decision:** yabro-hq
 `docs/company/decisions/2026-12-19-target-profile-package-for-physical-outputs.md`
-(why a new package; the four-stage contract; the six planned profiles).
+(why a new package; the four-stage contract; the six planned profiles). Amended after this
+brief was written (yabro-hq main `8b7ce7d`, PRs #51/#52): commonpod is the single
+fulfilment exit for vendor AND own-machine jobs (local-machine adapter + a puller on AC's
+Mac); LINE platform upload is the only side exit. Out of scope here — this package holds
+profiles, no exit code.
 
 ## What this package is, in one line
 
@@ -113,7 +118,7 @@ errors; `next build` exit 0.
 ## Consumer wiring (gogolinesticker, branch `claude/line-profile-extract`)
 
 Seven modules became thin re-exports or I/O wrappers; `package.json` gains
-`"commontarget": "github:yabroexperiments/<name>#<sha>"`. `config.ts` imports the
-**`commontarget/line-sticker/spec` subpath** (no `sharp`) because it is bundled into
+`"commonspec": "github:yabroexperiments/<name>#<sha>"`. `config.ts` imports the
+**`commonspec/line-sticker/spec` subpath** (no `sharp`) because it is bundled into
 client components. The app's `package-lock.json` is NOT updated (no `npm install` was
 possible); it must be regenerated before merge or Vercel's install will drift from it.

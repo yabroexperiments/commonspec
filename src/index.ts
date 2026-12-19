@@ -1,5 +1,5 @@
 /**
- * commontarget — target profiles for physical and platform outputs.
+ * commonspec — target profiles for physical and platform outputs.
  *
  * One profile per (product, machine), four stages each:
  * hints · conform · validate · package. See `src/types.ts` for the

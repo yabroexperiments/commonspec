@@ -1,5 +1,5 @@
 {
-  "name": "commontarget",
+  "name": "commonspec",
   "version": "0.1.0",
   "description": "Target profiles for physical and platform outputs: one profile per (product, machine) with four stages — hints · conform · validate · package. LINE Creators Market sticker profile first. Shared across the yabroexperiments portfolio.",
   "private": true,
@@ -47,7 +47,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yabroexperiments/commontarget.git"
+    "url": "https://github.com/yabroexperiments/commonspec.git"
   },
   "dependencies": {
     "jszip": "^3.10.1",

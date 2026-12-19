@@ -1,4 +1,4 @@
-# commontarget
+# commonspec
 
 Target profiles for physical and platform outputs. One profile per
 (product, machine), four stages each:
@@ -22,19 +22,19 @@ consuming app owns all I/O.
 ## Install
 
 ```
-npm install github:yabroexperiments/commontarget#<sha>
+npm install github:yabroexperiments/commonspec#<sha>
 ```
 
 Runtime dependencies: `sharp`, `jszip`.
 
-Subpath exports: `commontarget/line-sticker/spec` (the spec object and the
+Subpath exports: `commonspec/line-sticker/spec` (the spec object and the
 compatibility constants only — no `sharp`, safe to import from browser
-bundles) and `commontarget/types` (the contract types).
+bundles) and `commonspec/types` (the contract types).
 
 ## Usage (LINE sticker)
 
 ```ts
-import { lineStickerProfile } from "commontarget";
+import { lineStickerProfile } from "commonspec";
 
 const h = lineStickerProfile.hints();            // { promptFragments, variables, engine: { size } }
 const png = await lineStickerProfile.conform(modelOutputPng);
