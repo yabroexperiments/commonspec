@@ -13,20 +13,25 @@ prove byte-identity, wire gogolinesticker to it, merge under the customer-exposu
 Next profiles (embroidery etc.) are the parent session's concern.
 
 ## 2. Current State
-- **commonspec** (this repo, PUBLIC): `main` = `16a1120` (src identical to `6f16bc4`, the
-  sha gogolinesticker pins; the later commit only swapped the CI guard file). 12 node:test
-  cases pass. No `package-lock.json` (install was refused in the creating session).
+- **commonspec** (this repo, PUBLIC): `main` carries `6f16bc4` (the sha gogolinesticker pins),
+  `16a1120` (CI guard swap), `a275ac2` (parent session: **golden re-run on 24 REAL bucket
+  files, 58/58 identical** — the synthetic-input caveat is CLOSED) and this wrap. 12
+  node:test cases pass. No `package-lock.json` (install was refused in the creating session).
 - **gogolinesticker**: `main` = `69b0b33` carries the extraction (PR 17 merged, production
   verified: deploy READY, client chunks carry `STICKER_BG_COLOR`, no `sharp` in client,
   AC's own `sips` + admin ZIP + validation PASS). **PR 19 open, NOT merged (gated):**
   legacy DPI 300→`LINE_STICKER_SPEC.density`, `{bg_color_hex}/{bg_color_rgb}` wired,
-  `scripts/golden-fetch-real-inputs.mjs` added. Branch `claude/line-profile-followups`
-  @ `7fd93f1`. tsc 0 errors, `next build` exit 0.
+  `scripts/golden-fetch-real-inputs.mjs` added (raws by default, `--line` for formatted).
+  Branch `claude/line-profile-followups` @ `e3f3096` (3 commits: fixes; record correction;
+  filter bug fix). tsc 0 errors, `next build` exit 0 at `7fd93f1`; later commits are a
+  script + docs only.
 - **yabro-hq**: PR 53 merged (`836d7f3`): install-gate redirect false positive fixed,
-  dep-vet `isOwnOrgSpec()` accepts `github:yabroexperiments/…`. Sweep of the guard into
-  the other 37 repos is running in its own session (`dep-vet-sweep`,
-  `local_5ab634f4-534f-4ea1-8111-869a562af647`); commonspec and gogolinesticker already
-  received it.
+  dep-vet `isOwnOrgSpec()` accepts `github:yabroexperiments/…`. The sweep into the other
+  37 repos was done by a session OUTSIDE this family (`local_089b1f15…`, 36/37 pushed
+  22:15–22:18 Taipei); the family's `dep-vet-sweep` session found that and stood down on
+  AC's word ("let the other sweep session do it"). famchat was the one repo still pending
+  at 22:21 — check `git -C famchat show origin/main:scripts/dep-vet-guard.mjs | grep -c
+  isOwnOrgSpec` before assuming it landed.
 - No worktrees of this session remain except `scratchpad/gls-fix2` (removed at wrap).
 
 ## 3. Completed This Session
@@ -47,9 +52,10 @@ wiring is behaviour-neutral until a template names a token).
 
 ## 5. Next Steps (prioritised)
 1. AC: merge or reject PR 19 (`gh pr view 19 --repo yabroexperiments/gogolinesticker`).
-2. AC, own shell: real-input golden —
+2. (Done by the parent session — real-input golden 58/58, commonspec `a275ac2`.) For the
+   NEXT spec change, the repeatable form once PR 19 is in:
    `cd gogolinesticker && SUPABASE_SERVICE_ROLE_KEY=… NEXT_PUBLIC_SUPABASE_URL=… node scripts/golden-fetch-real-inputs.mjs 24 /tmp/gls-real`
-   then `cd commonspec && node scripts/golden-line-profile.mjs --inputs /tmp/gls-real --app ../gogolinesticker --ref b9accc27e22e --expected-count 24`.
+   then `cd commonspec && node scripts/golden-line-profile.mjs --inputs /tmp/gls-real --app ../gogolinesticker --ref <pre-change sha> --expected-count 24`.
    Delete `/tmp/gls-real` afterwards (customer artifacts).
 3. Add a `package-lock.json` to commonspec the first time a session may run the install
    (bare `npm i` then commit the lock alone).
@@ -63,9 +69,11 @@ extraction record. Short form: name by meaning; data-only subpath for client bun
 byte-identical PR first, corrections second; package owns no I/O.
 
 ## 7. Open Questions / Blockers
-- Real-input golden needs AC's shell (auto mode refused the worksheet read; correct).
-- Raw engine outputs are never persisted, so a real chroma-key input run needs a live paid
-  generation — decide whether that is worth NT$ at all.
+- None blocking. Auto mode refused this session's read of the RECOVERY worksheet
+  (correct); the parent session had the key and closed the real-input run itself.
+- **Correction on record:** this session's first drafts (PR 19, this brief) said raw
+  engine outputs are never persisted. Wrong — they live at `results/<storageId>.png`,
+  written by commongenerator's provider wrapper. Fixed in PR 19's second commit.
 
 ## 8. Gotchas & Landmines
 - Install gate reads heredoc bodies; install-shaped prose → file tool, not shell.
@@ -73,6 +81,8 @@ byte-identical PR first, corrections second; package owns no I/O.
 - gogolinesticker's shared checkout sits on another session's branch; work in a worktree
   off `origin/main`, `cp -Rc` a sibling `node_modules` or run a bare lockfile install.
 - Two unlabeled `branch --list` outputs read as one; prefix per-repo output.
+- A grep that finds nothing proves nothing about a store a DEPENDENCY writes to — list the
+  bucket. This session published a false "never persisted" on one grep.
 - JSZip DOS timestamps make whole-ZIP bytes non-deterministic; compare entries.
 
 ## 9. Files Modified (this repo, this wrap)

@@ -39,13 +39,21 @@ one-line evidence.
    prose that contains install-shaped text goes through a file-editing tool, never a
    shell heredoc; and a gate deny is reported, never routed around (fixed properly in
    yabro-hq PR 53 for the `2>&1` redirect false positive).
-4. **A deferred item phrased "needs X" is a probe, not a backlog row.** "Needs a
-   service-role key" was carried for a day; one grep showed the artifact it wanted (raw
-   engine outputs) is never stored at all. Run the cheapest command that tests the
-   premise before forwarding the item.
+4. **A grep that finds nothing is a statement about your needle, not about the store.**
+   This session declared raw engine outputs "never persisted" on `grep -E
+   'persistRaw|-raw.png|rawBuf'` → nothing, wrote it into a PR body and two records, and
+   designed a script around it. The raws sit at `results/<storageId>.png`, uploaded by a
+   DEPENDENCY (commongenerator) under a name the grep never tried; the parent session
+   listed the bucket and downloaded 20 of them the same evening. Before an absence
+   changes a decision or enters a doc, measure it a second way — list the store, read the
+   dependency that writes to it, or ask the data plane. Structural form: a doc sentence of
+   the shape "X does not exist / is never stored" carries the command that proved it, so
+   the next reader re-runs it instead of trusting it.
 5. **When a tool refuses access to a secrets store, hand the human an env-driven
    script** (`scripts/golden-fetch-real-inputs.mjs` in gogolinesticker). The refusal is
    the boundary; the script is the handoff. Never parse the store by another route.
+   (Here the parent session, which did hold the key, closed the item itself — the script
+   still earns its keep as the repeatable form for the next spec change.)
 6. **The side-session checklist worked because every step named a URL or a one-liner.**
    AC ran the two admin steps himself in minutes. Keep that shape for anything a human
    verifies: one row = one action = one visible pass/fail.
@@ -56,7 +64,13 @@ one-line evidence.
 ## GLOBAL CANDIDATE
 
 - Items 1, 2, 4, 5 above apply to every project. Item 2 in particular is a rule about
-  talking to AC, not about code: **name what he sees, link what he clicks**.
+  talking to AC, not about code: **name what he sees, link what he clicks**. Item 4 is a
+  paid-for re-instance of FACTS "verify a claim of absence at the moment you write it";
+  the new part is *a dependency writes to the store under its own naming*.
+- **In a shared checkout, `git pull --ff-only` ten minutes ago is stale by commit time.**
+  A parallel session's commit (`a275ac2`) landed under this wrap between the pull and the
+  commit, and it REFUTED a claim the wrap was about to publish. Re-read `git log -3
+  origin/main` immediately before writing any status into a brief.
 - `cp -Rc` (APFS clonefile) of a sibling checkout's `node_modules` makes a worktree
   buildable in seconds without any install; a bare lockfile `npm ci` in a worktree is
   allowed by the gate and produced a zero-diff lockfile — use it when the clone lacks a dep.
