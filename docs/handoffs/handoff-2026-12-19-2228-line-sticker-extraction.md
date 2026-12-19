@@ -1,5 +1,8 @@
 # Handoff — 2026-12-19 — line-sticker-extraction (commonspec)
 
+> Updated 22:54 Taipei at the session's final wrap: PR 19 merged + deployed, lockfile added.
+> Earlier versions of this file are in git history.
+
 Side session of "Image generation specs for embroidery machines" (parent session
 `local_a95947b7-8567-4664-8d61-690c0927a799`). Shared-notes hand-over (longer, with the
 post-merge verification log):
@@ -16,7 +19,9 @@ Next profiles (embroidery etc.) are the parent session's concern.
 - **commonspec** (this repo, PUBLIC): `main` carries `6f16bc4` (the sha gogolinesticker pins),
   `16a1120` (CI guard swap), `a275ac2` (parent session: **golden re-run on 24 REAL bucket
   files, 58/58 identical** — the synthetic-input caveat is CLOSED) and this wrap. 12
-  node:test cases pass. No `package-lock.json` (install was refused in the creating session).
+  node:test cases pass. **`package-lock.json` added** (`f23068e`): 46 packages, registry-only,
+  all with integrity hashes; sharp 0.34.5 · jszip 3.10.2 · typescript 5.9.3 · @types/node
+  20.19.43. 12/12 tests pass on that installed tree; repo-guards green.
 - **gogolinesticker**: `main` = `69b0b33` carries the extraction (PR 17 merged, production
   verified: deploy READY, client chunks carry `STICKER_BG_COLOR`, no `sharp` in client,
   AC's own `sips` + admin ZIP + validation PASS). **PR 19 MERGED 2026-12-19 (AC: "Merge PR 19") as `6674ba7`, production deployment `dpl_5DMTTPSoQ9pVopzJ5cZhfaNffm1N` READY:**
@@ -32,7 +37,7 @@ Next profiles (embroidery etc.) are the parent session's concern.
   AC's word ("let the other sweep session do it"). famchat was the one repo still pending
   at 22:21 — check `git -C famchat show origin/main:scripts/dep-vet-guard.mjs | grep -c
   isOwnOrgSpec` before assuming it landed.
-- No worktrees of this session remain except `scratchpad/gls-fix2` (removed at wrap).
+- No worktrees of this session remain; no branches of this session remain in any repo.
 
 ## 3. Completed This Session
 - Package: `src/types.ts`, `src/profiles/line-sticker/{spec,hints,conform,validate,package,index}.ts`,
@@ -43,7 +48,10 @@ Next profiles (embroidery etc.) are the parent session's concern.
   ticked with evidence in the PR comment.
 - yabro-hq PR 53 (merged): `docs/company/decisions/2026-12-19-ecvp-gate-redirect-and-own-org-shorthand.md`.
 - gogolinesticker PR 19 (open): `docs/decisions/2026-12-19-line-profile-followups.md`.
-- This repo: `docs/decisions/2026-12-19-wrap-extraction-session-learnings.md`.
+- gogolinesticker PR 19 (MERGED `6674ba7`, prod deploy `dpl_5DMTTPSoQ9pVopzJ5cZhfaNffm1N`
+  READY, hahadoggo.com/LINEsticker 200 after one redirect to `/LINEsticker/sticker`).
+- This repo: `docs/decisions/2026-12-19-wrap-extraction-session-learnings.md`,
+  `package-lock.json`.
 
 ## 4. In-Flight Work
 Nothing half-done in code. PR 19 merged and deployed (`6674ba7`); the DPI change reaches
@@ -57,8 +65,7 @@ is behaviour-neutral until a template names a token.
    `cd gogolinesticker && SUPABASE_SERVICE_ROLE_KEY=… NEXT_PUBLIC_SUPABASE_URL=… node scripts/golden-fetch-real-inputs.mjs 24 /tmp/gls-real`
    then `cd commonspec && node scripts/golden-line-profile.mjs --inputs /tmp/gls-real --app ../gogolinesticker --ref <pre-change sha> --expected-count 24`.
    Delete `/tmp/gls-real` afterwards (customer artifacts).
-3. Add a `package-lock.json` to commonspec the first time a session may run the install
-   (bare `npm i` then commit the lock alone).
+3. (Done — `package-lock.json` committed `f23068e`.)
 4. Parent session: second profile. Pattern to copy: spec = data file (browser-safe),
    conform/package = buffers, golden runner compiled from the pre-extraction ref.
 5. Optional: let a template actually use `{bg_color_hex}` — gated prompt change.
@@ -89,17 +96,20 @@ byte-identical PR first, corrections second; package owns no I/O.
 - `docs/decisions/2026-12-19-wrap-extraction-session-learnings.md` — new
 - `docs/handoffs/handoff-2026-12-19-2228-line-sticker-extraction.md` — this brief
 - `.claude/commands/{wrap,backtowork,sync,distill}.md` — self-healed from claude-handoff
+- `package-lock.json` — new (`f23068e`)
 
 ## 10. Env / Config / Dependency changes — NAMES ONLY
-- commonspec: no env. Deps `sharp`, `jszip`; dev `typescript`, `@types/node`.
+- commonspec: no env. Deps `sharp`, `jszip`; dev `typescript`, `@types/node` — now locked
+  (`package-lock.json`, lockfileVersion 3). A future dep change = registry row + lock update
+  in the same commit, or dep-vet fails CI.
 - gogolinesticker: `package.json` + lock gained `commonspec` (git dep, pinned sha). The
   fetch script reads `SUPABASE_SERVICE_ROLE_KEY` and `NEXT_PUBLIC_SUPABASE_URL` from the
   environment only — values live in the RECOVERY worksheet, nowhere in git.
 
 ## 11. Commands to Resume
 ```
-cd ~/Documents/ClaudeCodex/commonspec && git pull --ff-only && npm test
-gh pr view 19 --repo yabroexperiments/gogolinesticker --json state,statusCheckRollup
+cd ~/Documents/ClaudeCodex/commonspec && git pull --ff-only && npm ci && npm test
+gh pr view 19 --repo yabroexperiments/gogolinesticker --json state,mergeCommit
 cd ~/Documents/ClaudeCodex/gogolinesticker && git fetch --prune && git log --oneline -3 origin/main
 ```
 

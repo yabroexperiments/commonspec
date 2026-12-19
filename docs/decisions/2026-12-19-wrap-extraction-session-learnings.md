@@ -57,7 +57,12 @@ one-line evidence.
 6. **The side-session checklist worked because every step named a URL or a one-liner.**
    AC ran the two admin steps himself in minutes. Keep that shape for anything a human
    verifies: one row = one action = one visible pass/fail.
-7. **A render-site variable set and its save-time validator are one list in two places.**
+7. **A filter on identifiers must be tested against the real identifier shape.** The
+   fetch script's first raw-file filter was `/^[^-]+\.png$/`; storage ids are UUIDs, which
+   contain hyphens, so it would have selected nothing and reported `wanted 24, yielded 0`
+   as if the bucket were empty. Caught by a four-case matrix with a real id. Any
+   name/id/path filter ships with such a matrix (one real positive, one real negative).
+8. **A render-site variable set and its save-time validator are one list in two places.**
    Add tokens to both or get a guaranteed throw (validator permissive, render strict) or a
    dead feature (the opposite). gogolinesticker's `KNOWN_RENDER_VARS` is the validator.
 
@@ -74,3 +79,7 @@ one-line evidence.
 - `cp -Rc` (APFS clonefile) of a sibling checkout's `node_modules` makes a worktree
   buildable in seconds without any install; a bare lockfile `npm ci` in a worktree is
   allowed by the gate and produced a zero-diff lockfile — use it when the clone lacks a dep.
+- **A new package repo gets its lockfile in the same session that declares its deps.**
+  commonspec went five commits and two consumers without one because the creating session's
+  install was refused and nobody re-tried; the bare install took 3 s once run. Bootstrap
+  step for a new package: declare deps → registry rows → bare install → commit the lock.
