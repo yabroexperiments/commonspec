@@ -1,0 +1,60 @@
+{
+  "name": "commontarget",
+  "version": "0.1.0",
+  "description": "Target profiles for physical and platform outputs: one profile per (product, machine) with four stages — hints · conform · validate · package. LINE Creators Market sticker profile first. Shared across the yabroexperiments portfolio.",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./line-sticker/spec": {
+      "types": "./dist/profiles/line-sticker/spec.d.ts",
+      "default": "./dist/profiles/line-sticker/spec.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "default": "./dist/types.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc && node --test 'dist/test/**/*.test.js'",
+    "golden:line": "node scripts/golden-line-profile.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "line-sticker",
+    "target-profile",
+    "print-ready",
+    "validation"
+  ],
+  "author": "yabroexperiments",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yabroexperiments/commontarget.git"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "typescript": "^5"
+  }
+}
